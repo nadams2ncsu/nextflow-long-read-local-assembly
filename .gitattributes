@@ -1,0 +1,41 @@
+test/data/*.bam filter=lfs diff=lfs merge=lfs -text
+test/data/*.bai filter=lfs diff=lfs merge=lfs -text
+test/reference/*.fasta filter=lfs diff=lfs merge=lfs -text
+test/reference/*.fai filter=lfs diff=lfs merge=lfs -text
+*.sif filter=lfs diff=lfs merge=lfs -text
+
+# Exclude generated outputs
+example_results/** linguist-generated=true
+test/test_results/** linguist-generated=true
+test/logs/** linguist-generated=true
+
+# Source code classification
+*.nf linguist-language=Nextflow
+nextflow.config linguist-language=Nextflow
+*.py linguist-language=Python
+*.rs linguist-language=Rust
+*.sh linguist-language=Shell
+
+# Explicitly include source code in language statistics
+*.nf linguist-detectable=true
+*.py linguist-detectable=true
+*.rs linguist-detectable=true
+*.sh linguist-detectable=true
+nextflow.config linguist-detectable=true
+
+# Include original source code in language statistics
+*.nf linguist-detectable=true linguist-generated=false linguist-vendored=false
+*.py linguist-detectable=true linguist-generated=false linguist-vendored=false
+*.rs linguist-detectable=true linguist-generated=false linguist-vendored=false
+*.sh linguist-detectable=true linguist-generated=false linguist-vendored=false
+nextflow.config linguist-detectable=true linguist-generated=false linguist-vendored=false
+
+# Language classification
+*.nf linguist-language=Nextflow
+*.py linguist-language=Python
+*.sh linguist-language=Shell
+*.rs linguist-language=Rust
+nextflow.config linguist-language=Nextflow
+
+# Exclude generated HTML reports
+*.html linguist-generated=true linguist-detectable=false
